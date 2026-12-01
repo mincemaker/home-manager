@@ -14,7 +14,7 @@
     "gopls-lsp@claude-plugins-official": true,
     "pixtuoid@pixtuoid": true,
     "ponytail@ponytail": true,
-    "pstack@cursor-plugins": true,
+    "pstack@pstack-claude": true,
     "pyright-lsp@claude-plugins-official": true,
     "ruby-lsp@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true,
@@ -22,12 +22,6 @@
     "workmux-status@workmux": true
   },
   "extraKnownMarketplaces": {
-    "cursor-plugins": {
-      "source": {
-        "repo": "cursor/plugins",
-        "source": "github"
-      }
-    },
     "pixtuoid": {
       "source": {
         "path": "~/.config/pixtuoid/claude-plugin",
@@ -37,6 +31,12 @@
     "ponytail": {
       "source": {
         "repo": "DietrichGebert/ponytail",
+        "source": "github"
+      }
+    },
+    "pstack-claude": {
+      "source": {
+        "repo": "michael-denyer/pstack-claude",
         "source": "github"
       }
     },
