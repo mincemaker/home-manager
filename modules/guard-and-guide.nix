@@ -58,7 +58,7 @@ in {
 
         [[rules]]
         matcher = "Bash"
-        regex = '\bgit\b[^;|&\n]*\bcheckout\b'
+        regex = '\bgit\b[^;|&\n]*[\s"\x27]checkout\b'
         message = "Use of 'git checkout' is prohibited. Use 'git switch' for branch switching and 'git restore' for file restoration instead."
 
         [[rules]]
