@@ -6,7 +6,6 @@ _:
 
     taps = [
       { name = "FelixKratz/formulae"; trusted = true; }
-      { name = "docker/tap"; trusted = true; }
       { name = "bjarneo/cliamp"; trusted = true;}
       { name = "sheeki03/tap"; trusted = true; }
       { name = "arto-app/tap"; trusted = true; }
@@ -72,7 +71,6 @@ _:
       "vesktop"
       "visual-studio-code"
       "zen"
-      "docker/tap/sbx"
     ];
 
     onActivation = {
