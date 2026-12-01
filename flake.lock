@@ -695,14 +695,14 @@
       "locked": {
         "lastModified": 1795996522,
         "narHash": "sha256-7Hop7aJE81+qRNHY+fWw/soUTI8idQAnGUiz203Lk3Y=",
-        "owner": "ryoppippi",
-        "repo": "nix-secure-enclave-key",
+        "owner": "x-ryoppippi",
+        "repo": "secure-enclave-key",
         "rev": "0532b6d9631b79c30c948c66cf2ecb58909d3ccd",
         "type": "github"
       },
       "original": {
-        "owner": "ryoppippi",
-        "repo": "nix-secure-enclave-key",
+        "owner": "x-ryoppippi",
+        "repo": "secure-enclave-key",
         "type": "github"
       }
     },

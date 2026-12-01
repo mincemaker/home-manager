@@ -1,7 +1,7 @@
 { config, pkgs, lib, inputs, ... }:
 
 let
-  git-sign = "${inputs.nix-secure-enclave-key.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/nix-secure-enclave-key-git-sign";
+  git-sign = "${inputs.nix-secure-enclave-key.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/secure-enclave-key-git-sign";
   # ssh-keygen exits 0 with a broken signature when Touch ID is rejected, so check the signature before git uses it
   git-sign-checked = pkgs.writeShellScript "git-sign-checked" ''
     ${git-sign} "$@" || exit
@@ -31,7 +31,7 @@ in
         program = lib.mkForce "${git-sign-checked}";
       };
     };
-    nix-secure-enclave-key = {
+    secure-enclave-key = {
       enable = true;
       identities.main = {
         keyFile = "~/.ssh/id_enclave_key";

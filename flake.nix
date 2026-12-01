@@ -32,7 +32,7 @@
 
     # macOS only
     nix-secure-enclave-key = {
-      url = "github:ryoppippi/nix-secure-enclave-key";
+      url = "github:x-ryoppippi/secure-enclave-key";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
