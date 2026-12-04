@@ -32,7 +32,11 @@ in {
         };
         mizchi = {
           input = "mizchi-skills";
-          filter.nameRegex = "^(apm-usage|empirical-prompt-tuning)$";
+          filter.nameRegex = "^empirical-prompt-tuning$";
+        };
+        apm-guide = {
+          input = "apm-guide";
+          subdir = "packages/apm-guide/.apm/skills";
         };
         mizchi-explainer = {
           path = explainer;
@@ -86,6 +90,7 @@ in {
         ];
         enableAll = [
           "mizchi"
+          "apm-guide"
           "mizchi-explainer"
           "mattpocock"
           "jj"

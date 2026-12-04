@@ -66,6 +66,10 @@
       url = "github:mizchi/skills";
       flake = false;
     };
+    apm-guide = {
+      url = "github:microsoft/apm";
+      flake = false;
+    };
     mizchi-explainer = {
       url = "github:mizchi/explainer";
       flake = false;
