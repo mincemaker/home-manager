@@ -37,6 +37,7 @@ if os.path.exists(plist_path):
 data["dictionaries"] = [
     ${dictListPy}
 ]
+data["showCandidateForCompletion"] = False
 with open(plist_path, "wb") as f:
     plistlib.dump(data, f)
 PYEOF
