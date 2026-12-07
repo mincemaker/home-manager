@@ -52,6 +52,22 @@
         "type": "github"
       }
     },
+    "apm-guide": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796250584,
+        "narHash": "sha256-31Vxr6m/y95GoYlOibKAEwT9GMsXXC20aKBF8N17JVA=",
+        "owner": "microsoft",
+        "repo": "apm",
+        "rev": "641743fbcca5d820c76b140c2317a0970650a1a4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "microsoft",
+        "repo": "apm",
+        "type": "github"
+      }
+    },
     "archify": {
       "flake": false,
       "locked": {
@@ -876,6 +892,7 @@
         "agent-browser": "agent-browser",
         "agent-skills": "agent-skills",
         "anthropic-skills": "anthropic-skills",
+        "apm-guide": "apm-guide",
         "archify": "archify",
         "arto": "arto",
         "awesome-copilot": "awesome-copilot",
