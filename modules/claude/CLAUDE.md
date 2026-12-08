@@ -63,31 +63,53 @@ Run each `agent-browser` call as a standalone command. `sandbox.excludedCommands
 matches `agent-browser *` only when the command starts with it; prefixing `cd`,
 or chaining with `&&`, `;` or a pipe, makes it run inside the sandbox, where the
 socket directory under `/run/user/` is read-only and it fails.
+A standalone call needs no `dangerouslyDisableSandbox`.
+
+Work in a session of your own. The default session is shared by every agent on
+the machine and may still be attached to a CDP port that is gone, which fails
+with `CDP connection failed ... 127.0.0.1:9222`. Get the name once, then pass it
+literally on every call: `$(...)` would break the standalone rule.
 
 ```bash
-# 1. Open page (`--allow-private` is required to open localhost)
-agent-browser open <url> --allow-private
+# 0. Session name, stable per worktree (prints e.g. task-be5442ae6b6b)
+agent-browser session id --scope worktree --prefix task
+
+# 1. Open page (localhost needs no extra flag)
+agent-browser --session <name> open <url>
 
 # 2. Get element reference
-agent-browser snapshot -i
+agent-browser --session <name> snapshot -i
 
-# 3. Operate
-agent-browser click @e<N>
-agent-browser fill @e<N> "テキスト"
+# 3. Operate; refs die when the page navigates, so snapshot again after it
+agent-browser --session <name> click @e<N>
+agent-browser --session <name> fill @e<N> "テキスト"
+agent-browser --session <name> upload @e<N> /abs/path/file.png
+
+# ex. several steps in one call
+agent-browser --session <name> batch "fill @e2 foo" "click @e3" "wait --text '完了'" "get url"
 
 # 4. Save screenshot
-agent-browser screenshot z-ai/screenshot.png
+agent-browser --session <name> screenshot z-ai/screenshot.png
 
-# ex. read page text; for SPAs, wait for the network to settle first
-agent-browser wait --load networkidle
-agent-browser get text body
+# ex. read page text; wait for the text you expect, not for networkidle
+# (polling or websockets keep the network busy until it times out)
+agent-browser --session <name> wait --text "<expected text>"
+agent-browser --session <name> get text body
 
-# ex. save credentials
-agent-browser open <url> --profile ~/.browser-profile --allow-private
+# ex. keep login state
+agent-browser --session <name> --profile ~/.browser-profile open <url>
+
+# 5. Done
+agent-browser --session <name> close
 
 # q. sandbox-nesting is detected
 # a. use `--args "--no-sandbox"`
-agent-browser open <url> --args "--no-sandbox"
+agent-browser --session <name> --args "--no-sandbox" open <url>
+
+# q. unexpected failure, unknown flag, stale daemon
+# a. diagnose, then read the guide for the installed version
+agent-browser doctor
+agent-browser skills get core
 ```
 
 @RTK.md
