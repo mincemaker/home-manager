@@ -1,4 +1,4 @@
-{ config, lib, pkgs, llm-agents, ... }:
+{ config, lib, pkgs, inputs, ... }:
 
 {
   imports = [
@@ -52,7 +52,7 @@
             --set ALSA_PLUGIN_DIR ${pipewire}/lib/alsa-lib
         '';
       })
-    ] ++ (with llm-agents.packages.${pkgs.stdenv.hostPlatform.system}; [
+    ] ++ (with inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}; [
       herdr-app
       # chatgpt.desktop は http/https のハンドラを名乗っており、名前順で zen より
       # 前に並ぶ。ホストの Firefox が見えない claude-desktop の FHS 環境では、

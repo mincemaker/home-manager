@@ -1,4 +1,4 @@
-{ config, lib, pkgs, cage, ... }:
+{ config, lib, pkgs, inputs, ... }:
 
 let
   cfg = config.programs.cage;
@@ -92,7 +92,7 @@ in {
             - git-enabled
     '';
 
-    home.packages = [ cage.packages.${system}.default ];
+    home.packages = [ inputs.cage.packages.${system}.default ];
     home.file = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
       "Library/Application Support/cage/presets.yaml".text = cfg.settings;
     };

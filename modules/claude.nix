@@ -1,4 +1,4 @@
-{ config, lib, pkgs, slash-criticalthink, ... }:
+{ config, lib, pkgs, inputs, ... }:
 
 let
   cfg = config.programs.claude;
@@ -61,7 +61,7 @@ in {
 
       file = {
         ".claude/commands/criticalthink.md".source =
-          "${slash-criticalthink}/criticalthink.md";
+          "${inputs.slash-criticalthink}/criticalthink.md";
         ".claude/settings.json".source =
           mkOutOfStoreSymlink "${claudeDir}/settings.json";
         ".claude/CLAUDE.md".source =

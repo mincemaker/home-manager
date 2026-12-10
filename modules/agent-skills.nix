@@ -1,18 +1,18 @@
-{ config, lib, pkgs, llm-agents, mizchi-explainer, ... }:
+{ config, lib, pkgs, inputs, ... }:
 
 let
   cfg = config.programs.agent-skills;
   # verify-doc.mjs looks for dist/<page path>.html while build-html.mjs writes
   # dist/<basename>.html, so --pages with a page in a subdirectory fails.
   explainer =
-    if mizchi-explainer.rev == "752da7c687e767c3efd8ea79f63c5f4f3d76e7b5" then
+    if inputs.mizchi-explainer.rev == "752da7c687e767c3efd8ea79f63c5f4f3d76e7b5" then
       pkgs.applyPatches {
         name = "mizchi-explainer-patched";
-        src = mizchi-explainer;
+        src = inputs.mizchi-explainer;
         patches = [ ./explainer-verify-doc-subdir-pages.patch ];
       }
     else
-      mizchi-explainer;
+      inputs.mizchi-explainer;
 in {
   config = lib.mkIf cfg.enable {
     programs.agent-skills = {
@@ -53,7 +53,7 @@ in {
           filter.nameRegex = "^jj-workflow$";
         };
         herdr-core = {
-          path = "${llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.herdr-core}/share/skills/herdr-core";
+          path = "${inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.herdr-core}/share/skills/herdr-core";
         };
         declscope = {
           input = "declscope";

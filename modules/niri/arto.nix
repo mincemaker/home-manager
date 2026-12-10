@@ -1,7 +1,7 @@
-{ pkgs, arto, ... }:
+{ pkgs, inputs, ... }:
 
 let
-  artoPkg = arto.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  artoPkg = inputs.arto.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in
 {
   home.packages = [ artoPkg ];
@@ -9,7 +9,7 @@ in
   xdg.desktopEntries.arto = {
     name = "Arto";
     exec = "${artoPkg}/bin/arto %F";
-    icon = "${arto}/crates/arto/assets/Arto.png";
+    icon = "${inputs.arto}/crates/arto/assets/Arto.png";
     categories = [ "Utility" "TextTools" ];
     mimeType = [ "text/markdown" ];
   };

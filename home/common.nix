@@ -1,4 +1,4 @@
-{ config, lib, pkgs, llm-agents, ... }:
+{ config, lib, pkgs, inputs, ... }:
 
 {
   imports = [
@@ -32,7 +32,7 @@
           export LIBGIT2_NO_VENDOR=0
         '';
       }))
-    ] ++ (with llm-agents.packages.${pkgs.stdenv.hostPlatform.system}; [
+    ] ++ (with inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}; [
       codex
       crush
       pi

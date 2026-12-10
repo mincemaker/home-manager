@@ -1,7 +1,7 @@
-{ pkgs, zen-browser, ... }:
+{ pkgs, inputs, ... }:
 
 {
   home.packages = [
-    zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 }

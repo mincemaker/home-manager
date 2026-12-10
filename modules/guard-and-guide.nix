@@ -1,4 +1,4 @@
-{ config, lib, pkgs, guard-and-guide, ... }:
+{ config, lib, pkgs, inputs, ... }:
 
 let
   cfg = config.programs.guard-and-guide;
@@ -121,7 +121,7 @@ in {
   };
 
   config = lib.mkIf cfg.enable {
-    home.packages = [ guard-and-guide.packages.${system}.default ];
+    home.packages = [ inputs.guard-and-guide.packages.${system}.default ];
     xdg.configFile."guard-and-guide/rules.toml".text = cfg.rules;
   };
 }
