@@ -44,7 +44,6 @@ in
       eval (env SHELL=fish ${lib.getExe' config.programs.try.package "try"} init ${config.programs.try.path} | string collect)
     '';
     ssh.enable = false;
-    plamo-translate.enable = true;
     home-manager.enable = true;
     zsh.initContent = ''
       export CLICOLOR=1

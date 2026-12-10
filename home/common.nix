@@ -54,11 +54,6 @@
   };
 
   programs = {
-    agy-hooks.enable = true;
-    claude.enable = true;
-    tmux-config.enable = true;
-    cage.enable = true;
-    guard-and-guide.enable = true;
     git = {
       enable = true;
       ignores = [

@@ -1,15 +1,10 @@
-{ config, lib, pkgs, ... }:
+{ config, pkgs, ... }:
 
 let
-  cfg = config.programs.agy-hooks;
   inherit (config.lib.file) mkOutOfStoreSymlink;
   agyCfgDir = "${config.home.homeDirectory}/.config/home-manager/modules/antigravity-cli";
 in {
-  options.programs.agy-hooks = {
-    enable = lib.mkEnableOption "antigravity-cli (agy) hooks configuration";
-  };
-
-  config = lib.mkIf cfg.enable {
+  config = {
     home.packages = [
       # agy の PreToolUse フックから呼ばれる guard-and-guide ラッパー
       # agy の JSON 形式を guard-and-guide の Gemini CLI 形式に変換する

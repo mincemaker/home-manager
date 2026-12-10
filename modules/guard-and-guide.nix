@@ -5,7 +5,6 @@ let
   system = pkgs.stdenv.hostPlatform.system;
 in {
   options.programs.guard-and-guide = {
-    enable = lib.mkEnableOption "guard-and-guide AI agent hook tool";
     rules = lib.mkOption {
       type = lib.types.lines;
       default = ''
@@ -120,7 +119,7 @@ in {
     };
   };
 
-  config = lib.mkIf cfg.enable {
+  config = {
     home.packages = [ inputs.guard-and-guide.packages.${system}.default ];
     xdg.configFile."guard-and-guide/rules.toml".text = cfg.rules;
   };

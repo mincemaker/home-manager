@@ -1,13 +1,7 @@
-{ config, lib, pkgs, ... }:
+{ pkgs, ... }:
 
-let
-  cfg = config.programs.plamo-translate;
-in {
-  options.programs.plamo-translate = {
-    enable = lib.mkEnableOption "PLaMo translation CLI";
-  };
-
-  config = lib.mkIf cfg.enable {
+{
+  config = {
     home.packages = [
       (pkgs.writeShellApplication {
         name = "plamo-translate";

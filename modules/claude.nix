@@ -1,15 +1,10 @@
-{ config, lib, pkgs, inputs, ... }:
+{ config, pkgs, inputs, ... }:
 
 let
-  cfg = config.programs.claude;
   inherit (config.lib.file) mkOutOfStoreSymlink;
   claudeDir = "${config.home.homeDirectory}/.config/home-manager/modules/claude";
 in {
-  options.programs.claude = {
-    enable = lib.mkEnableOption "Claude Code configuration";
-  };
-
-  config = lib.mkIf cfg.enable {
+  config = {
     home = {
       packages = [
         pkgs.jq

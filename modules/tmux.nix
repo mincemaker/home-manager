@@ -1,13 +1,7 @@
-{ config, lib, ... }:
+_:
 
-let
-  cfg = config.programs.tmux-config;
-in {
-  options.programs.tmux-config = {
-    enable = lib.mkEnableOption "tmux with mincemaker config";
-  };
-
-  config = lib.mkIf cfg.enable {
+{
+  config = {
     programs.tmux = {
       enable = true;
       prefix = "C-z";

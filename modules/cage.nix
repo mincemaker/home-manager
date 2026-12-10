@@ -5,14 +5,13 @@ let
   system = pkgs.stdenv.hostPlatform.system;
 in {
   options.programs.cage = {
-    enable = lib.mkEnableOption "cage filesystem sandbox tool";
     settings = lib.mkOption {
       type = lib.types.lines;
       description = "Content of ~/.config/cage/presets.yaml";
     };
   };
 
-  config = lib.mkIf cfg.enable {
+  config = {
     programs.cage.settings = lib.mkDefault ''
       presets:
         base:
