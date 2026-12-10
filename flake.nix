@@ -110,6 +110,10 @@
       url = "github:raine/workmux";
       flake = false;
     };
+    gh-secure = {
+      url = "github:GitHubSecurityLab/gh-secure";
+      flake = false;
+    };
   };
 
   outputs =

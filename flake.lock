@@ -422,6 +422,22 @@
         "type": "github"
       }
     },
+    "gh-secure": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1790956841,
+        "narHash": "sha256-oDPZ1qfw8vzOXdyarhmvhDghJmvvk7sP6HN9/k1BLQ0=",
+        "owner": "GitHubSecurityLab",
+        "repo": "gh-secure",
+        "rev": "a04d1c144f5d1b63a8aa5cd7946e8ceafa709a2a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "GitHubSecurityLab",
+        "repo": "gh-secure",
+        "type": "github"
+      }
+    },
     "git-hooks": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -900,6 +916,7 @@
         "cage": "cage",
         "claude-plugins-community": "claude-plugins-community",
         "declscope": "declscope",
+        "gh-secure": "gh-secure",
         "guard-and-guide": "guard-and-guide",
         "home-manager": "home-manager",
         "hunk": "hunk",

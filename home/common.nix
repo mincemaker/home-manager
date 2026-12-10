@@ -53,6 +53,8 @@
     ];
   };
 
+  xdg.dataFile."gh/extensions/gh-secure/gh-secure".source = "${inputs.gh-secure}/gh-secure";
+
   programs = {
     git = {
       enable = true;
