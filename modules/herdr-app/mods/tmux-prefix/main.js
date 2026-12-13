@@ -17,7 +17,8 @@ const BINDINGS = [
   ["K", "Close tab", "tab.close"],
   ["A", "Rename tab", "tab.rename"],
   ["w", "Picker", "mod.open", { name: "picker" }],
-  ["b", "Picker", "mod.open", { name: "picker" }],
+  ["g", "Go to pane", "mod.open", { name: "goto" }],
+  ["b", "Go to pane", "mod.open", { name: "goto" }],
   ["y", "Search terminal", "terminal.search"],
   ["z", "Zoom pane", "pane.zoom"],
   // ponytail: Herdr has no pane resize, so tmux's C-hjkl resize becomes focus.

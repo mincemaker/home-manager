@@ -10,5 +10,7 @@ in {
     "herdr-app/keys.json".source = mkOutOfStoreSymlink "${herdrCfgDir}/${keys}";
     "herdr-app/mods/tmux-prefix".source =
       mkOutOfStoreSymlink "${herdrCfgDir}/mods/tmux-prefix";
+    "herdr-app/mods/goto".source =
+      mkOutOfStoreSymlink "${herdrCfgDir}/mods/goto";
   };
 }
