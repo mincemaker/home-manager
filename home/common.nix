@@ -37,7 +37,21 @@
       crush
       pi
       rtk
-      agent-browser
+      # llm-agents wraps the chromium from its own nixpkgs, which can lag behind ours.
+      # Rewrap the cached binary with our chromium instead of rebuilding it.
+      (if pkgs.stdenv.hostPlatform.isLinux then
+        pkgs.symlinkJoin {
+          name = "agent-browser";
+          paths = [ agent-browser ];
+          nativeBuildInputs = [ pkgs.makeBinaryWrapper ];
+          postBuild = ''
+            rm -r $out/bin
+            mkdir $out/bin
+            makeWrapper ${agent-browser}/bin/.agent-browser-wrapped $out/bin/agent-browser \
+              --set AGENT_BROWSER_EXECUTABLE_PATH ${pkgs.chromium}/bin/chromium
+          '';
+        }
+      else agent-browser)
       antigravity-cli
       apm
       workmux
