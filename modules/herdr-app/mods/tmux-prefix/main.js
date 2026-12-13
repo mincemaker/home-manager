@@ -1,6 +1,6 @@
 import { View, div } from "gpui-kit";
 import { v_flex, h_flex } from "gpui-base";
-import { closeOverlay, focused, hc, nextCommand, props, run, theme } from "herdr";
+import { closeOverlay, focused, hc, nextCommand, panes, props, run, theme } from "herdr";
 
 // Edit these two things to make the example yours. Only repeatable actions
 // start a timer: the first key after Ctrl+Z can take as long as you like.
@@ -21,6 +21,7 @@ const BINDINGS = [
   ["b", "Go to pane", "mod.open", { name: "goto" }],
   ["y", "Search terminal", "terminal.search"],
   ["z", "Zoom pane", "pane.zoom"],
+  ["o", "Next pane", nextPane],
   // ponytail: Herdr has no pane resize, so tmux's C-hjkl resize becomes focus.
   ["C-h", "Focus left", "pane.go", { direction: "left" }, true],
   ["C-j", "Focus down", "pane.go", { direction: "down" }, true],
@@ -34,6 +35,14 @@ const BINDINGS = [
   ["(", "Previous space", "space.prev", {}, true],
   ["d", "Minimize window", "window.minimize"],
 ];
+
+// tmux's select-pane -t :.+ : the next pane of this tab, wrapping.
+function nextPane() {
+  const f = focused();
+  const ps = panes().filter((p) => p.tab === f?.tab);
+  const i = ps.findIndex((p) => p.focused);
+  if (ps.length > 1) run("pane.focus", { pane: ps[(i + 1) % ps.length].pane });
+}
 
 function forwardKey(e, key) {
   if (["enter", "tab", "backspace", "left", "right", "up", "down", "space"].includes(e.key)) return e.key;
@@ -103,7 +112,8 @@ export default class TmuxPrefix extends View {
     }
     const [, , command, args = {}, repeatable = false] = binding;
     if (!repeatable) this.dismiss();
-    run(command, args);
+    if (typeof command === "function") command();
+    else run(command, args);
     if (repeatable) {
       this.repeat = true;
       const generation = ++this.generation;
