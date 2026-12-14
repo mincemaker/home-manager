@@ -32,7 +32,7 @@ in {
         };
         mizchi = {
           input = "mizchi-skills";
-          filter.nameRegex = "^empirical-prompt-tuning$";
+          filter.nameRegex = "^(empirical-prompt-tuning|rex)$";
         };
         apm-guide = {
           input = "apm-guide";
