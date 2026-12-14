@@ -125,5 +125,14 @@ in {
         gemini.enable = true;
       };
     };
+
+    home.file = lib.listToAttrs (map (name:
+      lib.nameValuePair ".local/bin/rex-${name}" {
+        source = "${inputs.mizchi-skills}/rex/scripts/${name}.mts";
+      }) [ "brief" "pane" "preview" "status" ])
+    // lib.optionalAttrs pkgs.stdenv.isDarwin {
+        ".local/bin/rex".source = config.lib.file.mkOutOfStoreSymlink
+          "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex";
+      };
   };
 }

@@ -256,7 +256,17 @@
       "rtk git commit *",
       "rtk mise run switch-linux *",
       "tmux *"
-    ]
+    ],
+    "filesystem": {
+      "allowWrite": [
+        "~/.local/state/rex-control"
+      ]
+    },
+    "network": {
+      "allowUnixSockets": [
+        "~/Library/Application Support/rex/server.sock"
+      ]
+    }
   },
   "showThinkingSummaries": true,
   "statusLine": {
