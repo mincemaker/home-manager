@@ -132,7 +132,7 @@ in {
       lib.nameValuePair ".local/bin/rex-${name}" {
         source = "${inputs.mizchi-skills}/rex/scripts/${name}.mts";
       }) [ "brief" "pane" "preview" "status" ])
-    // lib.optionalAttrs pkgs.stdenv.isDarwin {
+    // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
         ".local/bin/rex".source = config.lib.file.mkOutOfStoreSymlink
           "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex";
       };
