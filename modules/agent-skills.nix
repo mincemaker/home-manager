@@ -126,6 +126,8 @@ in {
       };
     };
 
+    home.packages = [ pkgs.mpv ];
+
     home.file = lib.listToAttrs (map (name:
       lib.nameValuePair ".local/bin/rex-${name}" {
         source = "${inputs.mizchi-skills}/rex/scripts/${name}.mts";
