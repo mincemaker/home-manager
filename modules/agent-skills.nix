@@ -116,13 +116,18 @@ in {
           "ponytail-review"
         ] (_: {
           from = "ponytail";
-          agents = [ "gemini" ];
+          agents = [ "gemini" "freehand" ];
         });
       };
       excludePatterns = [ "/.system" "/hunk-review" "/wiki-*" ];
       targets = {
         agents.enable = true;
         gemini.enable = true;
+        freehand = {
+          enable = true;
+          dest = "$HOME/.freehand/skills";
+          structure = "symlink-tree";
+        };
       };
     };
 
