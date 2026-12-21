@@ -18,6 +18,7 @@
     "pstack@pstack-claude": true,
     "pyright-lsp@claude-plugins-official": true,
     "ruby-lsp@claude-plugins-official": true,
+    "rust-analyzer-lsp@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true,
     "visual-explainer@visual-explainer-marketplace": true,
     "workmux-status@workmux": true
