@@ -43,6 +43,7 @@
       delta
       wl-clipboard
       cliphist
+      xvfb-run
       (symlinkJoin {
         name = "cliamp";
         paths = [ cliamp ];

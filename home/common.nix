@@ -25,6 +25,8 @@
       pkgs.moralerspace-hwjpdoc
       pkgs.rmpc
       pkgs.fd
+      pkgs.cargo-audit
+      pkgs.gitleaks
       # Remove this override once nixpkgs keifu declares oniguruma and uses a compatible libgit2.
       (pkgs.keifu.overrideAttrs (old: {
         buildInputs = old.buildInputs ++ [ pkgs.oniguruma ];
