@@ -274,14 +274,13 @@
 
     mise = {
       enable = true;
-      package = if pkgs.stdenv.hostPlatform.isDarwin
-        then pkgs.runCommand "mise" {
-          meta.mainProgram = "mise";
-        } ''
-          mkdir -p $out/bin
-          ln -s /opt/homebrew/bin/mise $out/bin/mise
-        ''
-        else pkgs.mise;
+      # mise dot needs a newer mise than nixpkgs ships: use Homebrew's on macOS, pacman's on Linux.
+      package = pkgs.runCommand "mise" {
+        meta.mainProgram = "mise";
+      } ''
+        mkdir -p $out/bin
+        ln -s ${if pkgs.stdenv.hostPlatform.isDarwin then "/opt/homebrew/bin/mise" else "/usr/bin/mise"} $out/bin/mise
+      '';
     };
 
     chawan = {
