@@ -13,7 +13,7 @@ home-manager + nix-darwin によるモノレポ構成。Linux (CachyOS) と macO
 
 ### Linux
 
-Nix がインストール済みであること。
+Nix と mise 2026.12 以降を事前にインストールする。Linux では home-manager が `/usr/bin/mise` を参照する。
 
 ```bash
 # home-manager のインストール（初回のみ）
@@ -25,11 +25,21 @@ home-manager switch --flake '.#mince'
 
 #### 新規マシンでのセットアップ（一度きり）
 
-niri のシェルである iNiR と、home-manager が管理しないその他の dotfiles（dotfiles_new / chezmoi 管理）は home-manager の管轄外。新しい Linux マシンでは次の順で導入する（iNiR の `setup install` が niri の `config.d/*.kdl` を書き換えるため、dotfiles_new の chezmoi apply は必ず後に行う）。
+新しい Linux デスクトップでは次のタスクだけを実行する。`proxmox-*` では実行しない。
 
 ```bash
-mise run setup-linux-inir       # home-manager switch → iNiR clone + setup install
-mise run setup-linux-dotfiles   # ↑ に続けて dotfiles_new clone + chezmoi apply
+mise run setup-linux-dotfiles
+```
+
+タスクは `home-manager switch`、iNiR のインストール、`dotfiles_new` の配置の順に進む。iNiR が niri の `config.d/*.kdl` を書き換えるため、最後に `mise dot apply` で `common` と `linux` を配置し、`mise bootstrap repos apply` で ghostty-shaders を取得する。
+
+衝突で止まったら `/mnt/development/dotfiles_new` で `mise dot apply --dry-run` を実行し、対象を確認する。home-manager の管理を優先し、管理対象が重複したら `dotfiles_new` 側の設定を見直す。`--force` で一括上書きしない。解決後は iNiR を再インストールせず、同じディレクトリで次を実行する。
+
+```bash
+mise dot apply
+mise dot apply  # 初回に作成した ~/.config/shelley を 0700 にする
+mise bootstrap repos apply
+mise run mise-dot-status
 ```
 
 `/etc` 配下に置く pacman フックも home-manager の管轄外なので、`linux-system/pacman-hooks/` で管理し、次のタスクで設置する。`nvidia-utils` を更新したときに、Nix 側の NVIDIA ドライバーとのバージョンのずれを警告する。
@@ -68,8 +78,7 @@ mise run switch-linux  # 設定を適用
 mise run update-linux  # flake を更新して適用
 
 # Linux 新規マシンのみ（一度きり）
-mise run setup-linux-inir       # iNiR (niri shell) の clone + install
-mise run setup-linux-dotfiles   # dotfiles_new の clone + chezmoi apply
+mise run setup-linux-dotfiles   # home-manager switch → iNiR → mise dot で配置
 mise run setup-linux-pacman-hooks   # pacman フックの設置
 ```
 

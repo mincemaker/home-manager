@@ -52,13 +52,22 @@ cd /mnt/development/iNiR && ./setup install -y
 
 [tasks.8-setup-linux-dotfiles]
 alias = "setup-linux-dotfiles"
-description = "One-time: clone dotfiles_new and apply via chezmoi on a new Linux machine"
+description = "One-time: clone dotfiles_new and deploy with mise dot on a new Linux desktop"
 depends = ["7-setup-linux-inir"]
 run = '''
+set -e
+case "$(hostname)" in proxmox-*) echo 'Do not deploy desktop dotfiles on Proxmox' >&2; exit 1 ;; esac
 if [ ! -d /mnt/development/dotfiles_new ]; then
   git clone https://github.com/mincemaker/dotfiles_new.git /mnt/development/dotfiles_new
 fi
-cd /mnt/development/dotfiles_new && mise install && chezmoi apply --source .
+cd /mnt/development/dotfiles_new
+mise trust mise.toml
+mise trust mise.linux.toml
+mise dot apply --dry-run
+mise dot apply
+# The first apply creates ~/.config/shelley; the second sets its mode to 0700.
+mise dot apply
+mise bootstrap repos apply
 '''
 
 [tasks.9-update-agents-mac]
