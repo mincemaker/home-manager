@@ -21,6 +21,7 @@ in {
         "git:github.com/DietrichGebert/ponytail"
         "git:github.com/ayghri/i-have-adhd"
         "git:github.com/michael-denyer/pstack-claude"
+        "npm:@juicesharp/rpiv-todo"
       ];
     };
   };
