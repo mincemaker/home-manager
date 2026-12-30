@@ -278,6 +278,9 @@
     }
   },
   "showThinkingSummaries": true,
+  "skillOverrides": {
+    "auto-mode-setup": "off"
+  },
   "statusLine": {
     "command": "~/.claude/statusline.ts",
     "type": "command"
