@@ -8,7 +8,7 @@ then wait. The user will read them and say when they want to commit. This is a
 deliberate, conscious act on the user's part, not a side effect of invoking a
 skill or approving a plan.
 
-Fish shell doesn't support heredoc; use `-m "..."` directly.
+The user's login shell is fish, which has no heredoc; use `-m "..."`.
 
 `git commit` inside the sandbox always fails signing (on Linux `~/.gnupg` is
 read-only and gpg-agent unreachable; on macOS the sandbox cannot read the
@@ -25,7 +25,7 @@ When debugging issues, always check recent changes first (git diff, recent commi
 
 ## Workflow
 
-When creating plans that end in a session, always write implementation code before the session ends — do not stop at the planning phase. If time is limited, prioritize a minimal working implementation over a perfect plan.
+When the request is to implement something, a plan alone does not finish it. Once the approach is agreed, write the code in the same session, starting with a minimal working version.
 
 ## NixOS
 
@@ -33,11 +33,11 @@ For NixOS/home-manager changes, always verify the build succeeds and test on rea
 
 ## Containers
 
-Use `podman` instead of `docker` for container commands unless explicitly told otherwise. This project uses Podman.
+Use `podman` instead of `docker` for container commands unless explicitly told otherwise.
 
 ## Style
 
-Do not add bold markdown formatting or decorative formatting to content unless explicitly asked. Keep output clean and minimal.
+Do not use bold or decorative formatting unless explicitly asked. Use headings, lists, tables and code blocks where they make the content easier to scan.
 
 Do not write in the "noun（appositive gloss / restating the noun）" style — attaching a parenthetical that re-explains or paraphrases the word right before it. The user strongly dislikes this style in both prose and headings. Fold the information into natural sentences or separate clauses instead. This applies to Japanese `（…）` and ASCII `(...)` alike. Legitimate parentheses are fine: markdown link URLs, and factual data (version numbers, verification commands, code identifiers).
 
