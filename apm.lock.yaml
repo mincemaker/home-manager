@@ -1,18 +1,160 @@
-lockfile_version: '1'
-generated_at: '2026-05-20T04:29:08.012454+00:00'
-apm_version: 0.14.0
+lockfile_version: '4'
+generated_at: '2026-12-31T04:20:23.432278+00:00'
+apm_version: 1.0.2
+manifest_targets:
+- agent-skills
+- claude
 dependencies:
 - repo_url: _local/home-manager
+  name: home-manager
+  version: 0.1.0
   package_type: hybrid
   deployed_files:
   - .agents/skills/home-manager
+  - .agents/skills/home-manager/SKILL.md
+  - .agents/skills/home-manager/apm.yml
   - .claude/skills/home-manager
+  - .claude/skills/home-manager/SKILL.md
+  - .claude/skills/home-manager/apm.yml
+  deployed_file_hashes:
+    .agents/skills/home-manager/SKILL.md: sha256:250035d3d69b174d4b7a1677856ee500ac734b9696a12f646f9626a90fb6fa30
+    .agents/skills/home-manager/apm.yml: sha256:dd8336075d3b105e6a7ee955ad7d3c527cb77148c321330637566c88624e2151
+    .claude/skills/home-manager/SKILL.md: sha256:250035d3d69b174d4b7a1677856ee500ac734b9696a12f646f9626a90fb6fa30
+    .claude/skills/home-manager/apm.yml: sha256:dd8336075d3b105e6a7ee955ad7d3c527cb77148c321330637566c88624e2151
   source: local
   local_path: ./skills/home-manager
+  content_hash: sha256:6e1f1ce9d4ee56220799c47253801e5d6742a881d7561d3613d9cec7ea7f8e7e
+  package_targets:
+  - agent-skills
+  - claude
 - repo_url: _local/merge-pr
+  name: merge-pr
+  version: 0.1.1
   package_type: hybrid
   deployed_files:
   - .agents/skills/merge-pr
+  - .agents/skills/merge-pr/SKILL.md
+  - .agents/skills/merge-pr/apm.yml
   - .claude/skills/merge-pr
+  - .claude/skills/merge-pr/SKILL.md
+  - .claude/skills/merge-pr/apm.yml
+  deployed_file_hashes:
+    .agents/skills/merge-pr/SKILL.md: sha256:1eece3b8558ddbc2113218b74d116cca69307128ae4c477ab0ae54e63b155613
+    .agents/skills/merge-pr/apm.yml: sha256:d824cc57888cdcd66d5e1554b3c6d0ccdc511a32055e075fc1729e20597af918
+    .claude/skills/merge-pr/SKILL.md: sha256:1eece3b8558ddbc2113218b74d116cca69307128ae4c477ab0ae54e63b155613
+    .claude/skills/merge-pr/apm.yml: sha256:d824cc57888cdcd66d5e1554b3c6d0ccdc511a32055e075fc1729e20597af918
   source: local
   local_path: ./skills/merge-pr
+  content_hash: sha256:a8e0627029d5e6464f49be41b5efc9a5873681f35f39bad64e80e9e9c03bc9f1
+  package_targets:
+  - agent-skills
+  - claude
+deployments:
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/home-manager
+  runtime: null
+  scope: project
+  owners:
+  - ./skills/home-manager
+  active_owner: ./skills/home-manager
+  content_hash: null
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/home-manager/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ./skills/home-manager
+  active_owner: ./skills/home-manager
+  content_hash: sha256:250035d3d69b174d4b7a1677856ee500ac734b9696a12f646f9626a90fb6fa30
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/home-manager/apm.yml
+  runtime: null
+  scope: project
+  owners:
+  - ./skills/home-manager
+  active_owner: ./skills/home-manager
+  content_hash: sha256:dd8336075d3b105e6a7ee955ad7d3c527cb77148c321330637566c88624e2151
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/merge-pr
+  runtime: null
+  scope: project
+  owners:
+  - ./skills/merge-pr
+  active_owner: ./skills/merge-pr
+  content_hash: null
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/merge-pr/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ./skills/merge-pr
+  active_owner: ./skills/merge-pr
+  content_hash: sha256:1eece3b8558ddbc2113218b74d116cca69307128ae4c477ab0ae54e63b155613
+- kind: project-relative
+  target: agent-skills
+  value: .agents/skills/merge-pr/apm.yml
+  runtime: null
+  scope: project
+  owners:
+  - ./skills/merge-pr
+  active_owner: ./skills/merge-pr
+  content_hash: sha256:d824cc57888cdcd66d5e1554b3c6d0ccdc511a32055e075fc1729e20597af918
+- kind: project-relative
+  target: claude
+  value: .claude/skills/home-manager
+  runtime: null
+  scope: project
+  owners:
+  - ./skills/home-manager
+  active_owner: ./skills/home-manager
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/home-manager/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ./skills/home-manager
+  active_owner: ./skills/home-manager
+  content_hash: sha256:250035d3d69b174d4b7a1677856ee500ac734b9696a12f646f9626a90fb6fa30
+- kind: project-relative
+  target: claude
+  value: .claude/skills/home-manager/apm.yml
+  runtime: null
+  scope: project
+  owners:
+  - ./skills/home-manager
+  active_owner: ./skills/home-manager
+  content_hash: sha256:dd8336075d3b105e6a7ee955ad7d3c527cb77148c321330637566c88624e2151
+- kind: project-relative
+  target: claude
+  value: .claude/skills/merge-pr
+  runtime: null
+  scope: project
+  owners:
+  - ./skills/merge-pr
+  active_owner: ./skills/merge-pr
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/merge-pr/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - ./skills/merge-pr
+  active_owner: ./skills/merge-pr
+  content_hash: sha256:1eece3b8558ddbc2113218b74d116cca69307128ae4c477ab0ae54e63b155613
+- kind: project-relative
+  target: claude
+  value: .claude/skills/merge-pr/apm.yml
+  runtime: null
+  scope: project
+  owners:
+  - ./skills/merge-pr
+  active_owner: ./skills/merge-pr
+  content_hash: sha256:d824cc57888cdcd66d5e1554b3c6d0ccdc511a32055e075fc1729e20597af918

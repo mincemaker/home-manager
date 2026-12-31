@@ -18,8 +18,8 @@ home/
   common.nix           # Shared config — imported by darwin.nix and linux.nix
   darwin.nix           # macOS home-manager entry point
   linux.nix            # Linux (CachyOS x86_64) entry point
-modules/               # Custom home-manager modules — all use programs.* namespace
-  claude.nix           # Reference implementation of the module pattern
+modules/               # Custom home-manager modules
+  cage.nix             # Example of a module that declares its own programs.* options
   agent-skills.nix
   macskk.nix
   yaskkserv2.nix
@@ -31,38 +31,7 @@ nix-darwin/
 
 ## Flake Structure
 
-Raw outputs, no flake-parts. All inputs follow `nixpkgs = github:nixos/nixpkgs/nixos-unstable`.
-
-**macOS:**
-```nix
-darwinConfigurations."mince-mac" = nix-darwin.lib.darwinSystem {
-  system = "aarch64-darwin";
-  specialArgs = { inherit inputs; };  # inputs available in nix-darwin modules only
-  modules = [ ./nix-darwin/default.nix ];
-};
-```
-
-**`nix-darwin/default.nix` の home-manager 設定:**
-```nix
-home-manager = {
-  useGlobalPkgs = true;
-  useUserPackages = true;
-  sharedModules = [ inputs.agent-skills.homeManagerModules.default ];
-  extraSpecialArgs = { inherit (inputs) slash-criticalthink anthropic-skills; };
-  users.mince = ../home/darwin.nix;
-};
-```
-
-**Linux:**
-```nix
-homeConfigurations."mince" = home-manager.lib.homeManagerConfiguration {
-  pkgs = nixpkgs.legacyPackages."x86_64-linux";
-  extraSpecialArgs = {
-    inherit (inputs) zen-browser slash-criticalthink anthropic-skills agent-browser awesome-copilot cage guard-and-guide arto;
-  };
-  modules = [ ... ./home/linux.nix ];
-};
-```
+構成は `flake.nix` と `nix-darwin/default.nix` を読む。どちらの OS も `extraSpecialArgs` で `inputs` を渡す。
 
 ## Module Pattern (必須)
 
@@ -89,17 +58,9 @@ in {
 
 ## Flake Inputs をモジュールで使う
 
-**macOS home-manager モジュール**（`home/darwin.nix` 以下）で使える特殊引数：
-```nix
-{ config, lib, pkgs, slash-criticalthink, anthropic-skills, ... }:
-```
+macOS と Linux のどちらの home-manager モジュールでも、`inputs` を引数で受け取り `inputs.<name>` で参照する。
 
-**Linux home-manager モジュール**でさらに使える引数：
-```nix
-{ config, lib, pkgs, zen-browser, agent-browser, awesome-copilot, cage, guard-and-guide, arto, ... }:
-```
-
-`inputs` 全体は nix-darwin モジュール（`nix-darwin/default.nix`）でのみ使える。home-manager モジュールには渡さない。Linux 専用 inputs（`zen-browser` 等）を macOS モジュールで参照しない。
+`zen-browser` などの Linux 専用 inputs は macOS モジュールで参照しない。
 
 ## 新モジュール追加手順
 
@@ -117,20 +78,14 @@ in {
 | Linux      | `home/linux.nix` の `home.packages`   | `pkgs` 引数が既にある                       |
 | Mac CLI    | `nix-darwin/homebrew.nix` の `brews`  | 追加前に既存リストを必ず確認                |
 | Mac GUI    | `nix-darwin/homebrew.nix` の `casks`  | 同上                                        |
-| 両OS共通   | `home/common.nix` の `home.packages`  | `darwin.nix` はデフォルトで `pkgs` なし     |
-
-`darwin.nix` で `pkgs` を使う場合は引数を `{ pkgs, ... }:` に変更する。
+| 両OS共通   | `home/common.nix` の `home.packages`  | 3 ファイルとも `pkgs` 引数がある            |
 
 ## アンチパターン
 
 - nixpkgs パッケージの属性パスを web 調査や推測で決めない。Python パッケージは `python3Packages.foo` として定義されているが、CLI ツールとして `pkgs.foo` というトップレベル属性が別途存在することが多い。必ず `nix search nixpkgs <name>` で実際の属性パスを確認してから使う。
 - `with pkgs;` は使わない — 常に `pkgs.foo` と明示
-- overlay はこのリポジトリにない — 必要なら flake.nix の nixpkgs レベルで追加
-- `allowUnfree` はこのリポジトリで設定していない
-- home-manager モジュールに `inputs` 引数を追加しない
 - import を追加し忘れない — モジュールはオプトイン制
 - Mac にパッケージを追加する前に必ず `nix-darwin/homebrew.nix` の `brews` / `casks` を確認する — Homebrew 経由で既にインストール済みの可能性がある
-- `programs.git.enable = true` は `~/.config/git/config` を管理下に置く。`~/.gitconfig` が既存の場合は競合する。git バイナリをNix管理にしたくない場合は `home.packages = [ pkgs.delta ]` などパッケージのみ追加する
 
 ## よく使うコマンド
 
