@@ -85,7 +85,7 @@ in
   };
 
   home = {
-    packages = [ pkgs.cliamp ];
+    packages = [ pkgs.cliamp pkgs.forgejo-cli ];
     sessionPath = [ "$HOME/.magnitude/bin" ];
 
     username = "mince";
