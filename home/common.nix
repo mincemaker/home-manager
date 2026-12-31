@@ -103,6 +103,11 @@
         filter."jsonsort".clean = ''jq -S 'walk(if type=="array" then sort else . end)' '';
       };
     };
+    mergiraf = {
+      enable = true;
+      enableGitIntegration = true;
+      enableJujutsuIntegration = true;
+    };
     hunk.enable = true;
     try.enable = true;
 
