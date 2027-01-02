@@ -45,9 +45,22 @@ in {
         regex = '\.lock$'
         message = "Lock files are read-only. Do not modify them directly."
 
+        # Lets `git stash push` through by requiring the word before `push` not to be `stash`.
+        # Not written as (?<!stash): the engine has no lookaround, and one invalid regex silently disables every rule.
         [[rules]]
         matcher = "Bash"
-        regex = '\bgit\b[^;|&\n]*[\s"\x27]push\b'
+        regex = ''''(?x)
+        \b(?i:git)
+        (
+          \b (\\\r?\n | [^;|&\n])*
+          (
+            # the word before push is not "stash"
+            [^h\s\\;|&] | \\[\\\x20\t] | [^s;|&\n]h | [^a;|&\n]sh | [^t;|&\n]ash | [^s;|&\n]tash | [^\s;|&]stash
+            # it is "stash", but as a path: `-C stash`, `"-C" stash`, `my\ stash`, `> stash`
+            | \\\sstash | (\s["\x27\\$]*-[^\s;|&]*|[<>])(\s|\\\r?\n)+stash
+          )
+        )?
+        ([\x20\t"\x27]|\\\r?\n)+push\b''''
         message = "Use of 'git push' is prohibited. Ask the user to execute it."
 
         [[rules]]
